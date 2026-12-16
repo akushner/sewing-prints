@@ -1,0 +1,54 @@
+# A new machine: copy this file to machines/<name>.toml, fill in what you measure, and run
+#     python3 build.py <name>
+# Every parameter not given here takes the TuffSew's value (see README.md for the full list).
+# Values are mm. A value may be a number, an expression of other parameters ("rim_height/2"),
+# or [value, "a note"] to keep a note with it in the SolidCraft design.
+
+name = "Necchi"              # appears in the design and the report
+file = "Necchi_base"         # out/<name>/<file>.sc, .step
+
+seat = "corner_braces"       # "rebate": a ledge round all four walls (TuffSew)
+                             # "corner_braces": four triangular braces in the corners (Singer 66)
+handles = "cast_u_plate"     # "cast_u_plate" (the TuffSew's cast U handles) or "none"
+hinges = "none"              # "sailrite_cartridge" (hinge receivers in removable cartridges) or "none"
+
+# Optional: a heat-set insert in the front rim for a hold-down thumbscrew. Leave the section out for none.
+# [hold_down]
+# end = "handwheel"          # "handwheel" (right, out of the way of sewing) or "needle" (left)
+# wall = "end"               # "end": top of the end wall, offset = mm back from the front face
+#                            # "front": top of the front rail, offset = mm in from the outside of that end
+# thread = "#8-32 x 5/16 in" # names the insert in the notes
+# pilot = 5.7                # insert pilot diameter (5.7 trial for M4 / #8-32 inserts)
+# depth = 9.3                # pilot depth: the insert length plus about 1.5 mm
+# offset = 31.75
+# screw_clearance = 4.5      # optional hole below the insert so any screw length fits
+# screw_depth = 12
+
+# The deepest thing under the bed (hook, feed dog drive, a linkage at its lowest through a full turn
+# of the handwheel), measured down from the face the bed rests on. The report then says how far it
+# clears the floor.
+# lowest_part_below_bed = 60
+
+[params]
+# --- the bed casting: measure the metal, not the old base
+casting_length = [0, "Bed length, needle end to handwheel end"]
+casting_depth = [0, "Bed depth, front to back"]
+opening_clearance = [1.5875, "Total clearance on each axis, half each side (1/16 in)"]
+
+# --- where the bed rests and how deep the box is
+rim_height = [76.2, "Rim above the floor top"]
+seat_drop = [6.35, "corner_braces: brace top below the rim (the bed's edge that sits inside the rim)"]
+# rebate seats instead use original_seat_height (the bed's bearing face above the floor top, as made)
+# and seat_drop (how much lower to set it), and wall_inset (how far the walls run in under the bed).
+
+# --- hinge holes in the back of the bed (only used with a hinge style)
+# hinge_first_from_casting_left = [63.5, "First hinge hole centre from the bed's needle end"]
+# hinge_axis_pitch = [247.65, "Hinge hole centre spacing"]
+
+# --- the box
+# rail_wall = 16            # front and back wall thickness
+# end_wall = 22             # end wall thickness (22 holds the cast U handle's pocket)
+# outer_corner_radius = 0   # 0 for square corners
+# inside_corner_radius = 0
+# end_edge_round = 0
+# tenon_thickness = 8       # keep about 4 mm of wall each side of the tenon

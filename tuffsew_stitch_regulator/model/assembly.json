@@ -1,0 +1,342 @@
+{
+  "commands": [
+    {
+      "command": "component.create",
+      "params": {
+        "name": "Comp - TuffSew Base (recess substitute)",
+        "grounded": true,
+        "activate": true
+      }
+    },
+    {
+      "command": "component.insert_design",
+      "params": {
+        "path": "base.solidcraft",
+        "name": "TuffSew Base - Recess Substitute",
+        "parent": "Comp - TuffSew Base (recess substitute)"
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "Comp - 45307 Shaped Regulating Plate",
+        "grounded": false,
+        "activate": true
+      }
+    },
+    {
+      "command": "component.insert_design",
+      "params": {
+        "path": "rotor.solidcraft",
+        "name": "45307 Shaped Regulating Plate",
+        "parent": "Comp - 45307 Shaped Regulating Plate",
+        "translate": [
+          0,
+          0,
+          3.175
+        ]
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "Comp - 45306 Fixed Indicator Cover",
+        "grounded": false,
+        "activate": true
+      }
+    },
+    {
+      "command": "component.insert_design",
+      "params": {
+        "path": "cover.solidcraft",
+        "name": "45306 Fixed Indicator Cover",
+        "parent": "Comp - 45306 Fixed Indicator Cover",
+        "translate": [
+          0,
+          0,
+          5.925
+        ]
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "Comp - Locking Thumb Knob",
+        "grounded": false,
+        "activate": true
+      }
+    },
+    {
+      "command": "component.insert_design",
+      "params": {
+        "path": "knob.solidcraft",
+        "name": "Locking Thumb Knob",
+        "parent": "Comp - Locking Thumb Knob",
+        "translate": [
+          29.886,
+          -2.615,
+          8.925
+        ]
+      }
+    },
+    {
+      "command": "joint.as_built",
+      "params": {
+        "type": "rigid",
+        "a": "TuffSew Base - Recess Substitute",
+        "b": "45306 Fixed Indicator Cover",
+        "name": "Joint - Cover clamped to base (4x #4-40 into wing nuts, rigid)"
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "Comp - Cover numerals (filament 2)",
+        "grounded": false,
+        "activate": true
+      }
+    },
+    {
+      "command": "component.insert_design",
+      "params": {
+        "path": "numbers.solidcraft",
+        "name": "Cover Numerals - two-colour inlay",
+        "parent": "Comp - Cover numerals (filament 2)",
+        "translate": [
+          0,
+          0,
+          5.925
+        ]
+      }
+    },
+    {
+      "command": "joint.as_built",
+      "params": {
+        "type": "rigid",
+        "a": "45306 Fixed Indicator Cover",
+        "b": "Cover Numerals - two-colour inlay",
+        "name": "Joint - Numerals inlaid in 45306 cover (rigid)"
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "Comp - #8-32 flat head screw (hardware)",
+        "grounded": false,
+        "activate": true
+      }
+    },
+    {
+      "command": "component.insert_design",
+      "params": {
+        "path": "screw.solidcraft",
+        "name": "Screw - #8-32 x 3/8 flat head (hardware)",
+        "parent": "Comp - #8-32 flat head screw (hardware)",
+        "translate": [
+          29.886,
+          -2.615,
+          3.425
+        ]
+      }
+    },
+    {
+      "command": "joint.as_built",
+      "params": {
+        "type": "rigid",
+        "a": "45307 Shaped Regulating Plate",
+        "b": "Screw - #8-32 x 3/8 flat head (hardware)",
+        "name": "Joint - #8-32 screw seated in 45307 plate (rigid)"
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "Comp - Feed Lever Arm (show/test)",
+        "grounded": false,
+        "activate": true
+      }
+    },
+    {
+      "command": "component.insert_design",
+      "params": {
+        "path": "leverarm.solidcraft",
+        "name": "Feed Lever Arm (show/test - not printed)",
+        "parent": "Comp - Feed Lever Arm (show/test)"
+      }
+    },
+    {
+      "command": "joint.as_built",
+      "params": {
+        "type": "rigid",
+        "a": "45307 Shaped Regulating Plate",
+        "b": "Locking Thumb Knob",
+        "name": "Joint - Knob screwed to 45307 plate (rigid)"
+      }
+    },
+    {
+      "command": "joint.as_built",
+      "params": {
+        "type": "revolute",
+        "a": "TuffSew Base - Recess Substitute",
+        "b": "Feed Lever Arm (show/test - not printed)",
+        "at": {
+          "occurrence": "TuffSew Base - Recess Substitute",
+          "point": [
+            0,
+            15.875,
+            -44.45
+          ],
+          "z": [
+            1,
+            0,
+            0
+          ]
+        },
+        "limits": [
+          [
+            -35,
+            35
+          ]
+        ],
+        "name": "Joint - Feed lever swing (pivot behind base)"
+      }
+    },
+    {
+      "command": "joint.as_built",
+      "params": {
+        "type": "revolute",
+        "a": "TuffSew Base - Recess Substitute",
+        "b": "45307 Shaped Regulating Plate",
+        "at": {
+          "occurrence": "TuffSew Base - Recess Substitute",
+          "point": [
+            0,
+            0,
+            2.5
+          ],
+          "z": [
+            0,
+            0,
+            1
+          ]
+        },
+        "limits": [
+          [
+            -40.0,
+            40.0
+          ]
+        ],
+        "name": "Joint - 45307 plate rotation in base pocket (magnitude 0-6)"
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "bodies": [
+          "base"
+        ],
+        "appearance": "Brass - Polished"
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "bodies": [
+          "cover"
+        ],
+        "appearance": "Brass - Polished"
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "bodies": [
+          "rotor"
+        ],
+        "appearance": "Stainless Steel - Brushed"
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "bodies": [
+          "screw"
+        ],
+        "appearance": "Stainless Steel - Brushed"
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "bodies": [
+          "knob"
+        ],
+        "appearance": "Aluminum - Anodized Black"
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "bodies": [
+          "leverarm"
+        ],
+        "appearance": "Copper"
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "bodies": [
+          "Stitch length 0",
+          "Stitch length 1",
+          "Stitch length 2",
+          "Stitch length 3",
+          "Stitch length 4",
+          "Stitch length 5",
+          "Stitch length 6",
+          "F - forward",
+          "R - reverse",
+          "F/R divider line (zero)"
+        ],
+        "appearance": "ABS - Red"
+      }
+    },
+    {
+      "command": "appearance.assign",
+      "params": {
+        "faces": [
+          [
+            2.25,
+            2.25,
+            28.5
+          ],
+          [
+            4.49,
+            4.49,
+            41.4
+          ],
+          [
+            4.5,
+            0,
+            50.9
+          ]
+        ],
+        "appearance": "Stainless Steel - Brushed"
+      }
+    },
+    {
+      "command": "contact.create",
+      "params": {
+        "occurrences": [
+          "45307 Shaped Regulating Plate",
+          "Feed Lever Arm (show/test - not printed)"
+        ],
+        "name": "Contact - Lever stops on 45307 aperture walls"
+      }
+    },
+    {
+      "command": "contact.disable_all",
+      "params": {}
+    }
+  ]
+}

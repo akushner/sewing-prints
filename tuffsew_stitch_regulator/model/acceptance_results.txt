@@ -1,0 +1,17 @@
+m=6 lever y=+27.0 plate +40deg -> plate/bar overlap     0.00 mm3  FREE ok
+m=6 lever y=-27.0 plate +40deg -> plate/bar overlap     0.16 mm3  FREE ok
+m=6 lever y=+0.0 plate +40deg -> plate/bar overlap     0.00 mm3  FREE ok
+m=6 lever y=+28.5 plate +40deg -> plate/bar overlap     2.64 mm3  BLOCKED ok
+m=6 lever y=-28.5 plate +40deg -> plate/bar overlap     8.09 mm3  BLOCKED ok
+m=3 lever y=+13.5 plate +0deg -> plate/bar overlap     0.00 mm3  FREE ok
+m=3 lever y=-13.5 plate +0deg -> plate/bar overlap     0.01 mm3  FREE ok
+m=3 lever y=+16.0 plate +0deg -> plate/bar overlap     7.75 mm3  BLOCKED ok
+m=3 lever y=-16.0 plate +0deg -> plate/bar overlap    12.77 mm3  BLOCKED ok
+m=1 lever y=+4.5 plate -27deg -> plate/bar overlap     0.00 mm3  FREE ok
+m=1 lever y=-4.5 plate -27deg -> plate/bar overlap     0.00 mm3  FREE ok
+m=1 lever y=+7.0 plate -27deg -> plate/bar overlap     2.49 mm3  BLOCKED ok
+m=1 lever y=-7.0 plate -27deg -> plate/bar overlap     4.87 mm3  BLOCKED ok
+m=0 lever y=+0.0 plate -40deg -> plate/bar overlap     0.00 mm3  FREE ok
+m=0 lever y=+4.0 plate -40deg -> plate/bar overlap     2.28 mm3  BLOCKED ok
+m=0 lever y=-3.8 plate -40deg -> plate/bar overlap     3.50 mm3  BLOCKED ok
+ACCEPTANCE: ALL PASS

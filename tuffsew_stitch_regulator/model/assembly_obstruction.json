@@ -1,0 +1,120 @@
+{
+  "commands": [
+    {
+      "command": "component.create",
+      "params": {
+        "name": "Comp - TuffSew Base (recess substitute)",
+        "grounded": true,
+        "activate": true
+      }
+    },
+    {
+      "command": "component.insert_design",
+      "params": {
+        "path": "base.solidcraft",
+        "name": "TuffSew Base - Recess Substitute",
+        "parent": "Comp - TuffSew Base (recess substitute)"
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "Comp - 45307 Shaped Regulating Plate",
+        "grounded": false,
+        "activate": true
+      }
+    },
+    {
+      "command": "component.insert_design",
+      "params": {
+        "path": "rotor.solidcraft",
+        "name": "45307 Shaped Regulating Plate",
+        "parent": "Comp - 45307 Shaped Regulating Plate",
+        "translate": [
+          0,
+          0,
+          5
+        ]
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "Comp - 45306 Fixed Indicator Cover",
+        "grounded": false,
+        "activate": true
+      }
+    },
+    {
+      "command": "component.insert_design",
+      "params": {
+        "path": "cover.solidcraft",
+        "name": "45306 Fixed Indicator Cover",
+        "parent": "Comp - 45306 Fixed Indicator Cover",
+        "translate": [
+          0,
+          0,
+          8
+        ]
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "Comp - Feed Lever (test pin)",
+        "grounded": false,
+        "activate": true
+      }
+    },
+    {
+      "command": "component.insert_design",
+      "params": {
+        "path": "lever.solidcraft",
+        "name": "Feed Lever (test pin)",
+        "parent": "Comp - Feed Lever (test pin)",
+        "translate": [
+          0,
+          -27,
+          0
+        ]
+      }
+    },
+    {
+      "command": "joint.as_built",
+      "params": {
+        "type": "rigid",
+        "a": "TuffSew Base - Recess Substitute",
+        "b": "45306 Fixed Indicator Cover",
+        "name": "Joint - Cover clamped to base (4x M3, rigid)"
+      }
+    },
+    {
+      "command": "joint.as_built",
+      "params": {
+        "type": "revolute",
+        "a": "TuffSew Base - Recess Substitute",
+        "b": "45307 Shaped Regulating Plate",
+        "at": {
+          "occurrence": "TuffSew Base - Recess Substitute",
+          "point": [
+            0,
+            0,
+            2.5
+          ],
+          "z": [
+            0,
+            0,
+            1
+          ]
+        },
+        "limits": [
+          [
+            -25,
+            25
+          ]
+        ],
+        "name": "Joint - 45307 plate rotation in base pocket (+/- travel)"
+      }
+    }
+  ]
+}

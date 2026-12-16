@@ -1,0 +1,30 @@
+# TuffSew Super Deluxe (the larger-bed TuffSew): v8 of the 79.35 mm print set (GPT, 2026-12-12).
+# Every parameter not listed here takes the generator's default, which is the TuffSew's.
+name = "TuffSew Super Deluxe"
+file = "tuffsew_super_deluxe_base"
+seat = "rebate"
+handles = "cast_u_plate"
+hinges = "sailrite_cartridge"
+
+# M4 heat-set insert in the front rim for the catch arm (not designed yet), front right.
+[hold_down]
+end = "handwheel"
+thread = "M4"
+offset = 55
+
+# Lugs and screws under the casting at each hinge hole, cut out of the rear ledge.
+[[notches]]
+name = "Casting lug and screw clearance in rear ledge"
+x = "hinge_first_axis"
+width = "lug_notch_width"
+drop = "lug_notch_drop"
+
+[[notches]]
+name = "Casting lug and screw clearance in rear ledge"
+x = "hinge_second_axis"
+width = "lug_notch_width"
+drop = "lug_notch_drop"
+
+[extra_params]
+lug_notch_width = [26, "Clear width along rear rail, trial from needle-side hand cut"]
+lug_notch_drop = [18, "Clear depth below the tested casting seat, includes screw tip allowance"]

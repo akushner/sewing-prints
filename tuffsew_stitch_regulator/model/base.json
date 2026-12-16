@@ -1,0 +1,869 @@
+{
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "base_t",
+        "expression": "3.175",
+        "unit": "mm",
+        "comment": "Base thickness (Z 0..base_t; pocket floor at base_t)"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "mount_pitch",
+        "expression": "44.45",
+        "unit": "mm",
+        "comment": "Original casting screw pitch, MEASURED 1.75 in"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "mount_d",
+        "expression": "3.9",
+        "unit": "mm",
+        "comment": "Casting screw clearance for 10-32 (0.201 in; M5 alt 5.5, see README)"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "mount_cbore_d",
+        "expression": "8.8",
+        "unit": "mm",
+        "comment": "#6-40 flat-head counterbore diameter (5/16 in head + clearance)"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "mount_cbore_depth",
+        "expression": "2.6",
+        "unit": "mm",
+        "comment": "Counterbore depth from pocket floor (head below floor; >=1/8 in thread engagement)"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "mount_slot_extend",
+        "expression": "3.175",
+        "unit": "mm",
+        "comment": "Oblong mount slot extension each side of nominal centre (1/8 in, stock-plate style)"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "nut_recess_af",
+        "expression": "6.65",
+        "unit": "mm",
+        "comment": "#4-40 nut hex recess across-flats (11/32 nut + glue clearance)"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "nut_recess_depth",
+        "expression": "2.8",
+        "unit": "mm",
+        "comment": "#4-40 nut hex recess depth from the back face"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "slot_len",
+        "expression": "69.85",
+        "unit": "mm",
+        "comment": "Lever slot length, MEASURED 2.5 in"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "slot_w",
+        "expression": "9.5",
+        "unit": "mm",
+        "comment": "Lever slot width (photo est. - caliper Wed)"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "base_ear_hole",
+        "expression": "3.1",
+        "unit": "mm",
+        "comment": "Cover-screw hole in base ear (#8 clearance into wing nut)"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "pocket_depth",
+        "expression": "2.75",
+        "unit": "mm",
+        "comment": "Capture pocket depth (rotor thickness + 0.5 spin clearance)"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rim_fillet",
+        "expression": "0.8",
+        "unit": "mm",
+        "comment": "Capture rim top edge-break radius (0.8 in 0.46 kernel; 1.0 fails - see optimize.py)"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "base_chamfer",
+        "expression": "0.6",
+        "unit": "mm",
+        "comment": "Base underside edge chamfer distance"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Sketch - Base disc outline (dimensioned D88)",
+        "plane": "XY"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          0,
+          0
+        ],
+        "diameter": 88.0
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "c1"
+        ],
+        "type": "diameter",
+        "value": "base_d = 88.0"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -12.0,
+            55.0
+          ],
+          [
+            12.0,
+            55.0
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": "l1.end",
+        "end": [
+          17.0,
+          50.0
+        ],
+        "through": [
+          15.536,
+          53.536
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          "a1.end",
+          [
+            17.0,
+            45.596
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.arc.center_point",
+      "params": {
+        "center": [
+          25.0,
+          45.596
+        ],
+        "start": "l2.end",
+        "end": [
+          21.154,
+          38.581
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          "a2.end",
+          [
+            -21.154,
+            38.581
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.arc.center_point",
+      "params": {
+        "center": [
+          -25.0,
+          45.596
+        ],
+        "start": "l3.end",
+        "end": [
+          -17.0,
+          45.596
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          "a3.end",
+          [
+            -17.0,
+            50.0
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": "l4.end",
+        "end": "l1.start",
+        "through": [
+          -15.536,
+          53.536
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -12.0,
+            -55.0
+          ],
+          [
+            12.0,
+            -55.0
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": "l5.end",
+        "end": [
+          17.0,
+          -50.0
+        ],
+        "through": [
+          15.536,
+          -53.536
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          "a5.end",
+          [
+            17.0,
+            -45.596
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.arc.center_point",
+      "params": {
+        "center": [
+          25.0,
+          -45.596
+        ],
+        "start": [
+          21.154,
+          -38.581
+        ],
+        "end": "l6.end"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          "a6.start",
+          [
+            -21.154,
+            -38.581
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.arc.center_point",
+      "params": {
+        "center": [
+          -25.0,
+          -45.596
+        ],
+        "start": [
+          -17.0,
+          -45.596
+        ],
+        "end": "l7.end"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          "a7.start",
+          [
+            -17.0,
+            -50.0
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": "l8.end",
+        "end": "l5.start",
+        "through": [
+          -15.536,
+          -53.536
+        ]
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "operation": "new",
+        "distance": "base_t + pocket_depth",
+        "name": "Base disc - main plate blank (extrude)"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Sketch - 4x cover-screw holes in clamp ears",
+        "plane": "XY"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          10.0,
+          48.0
+        ],
+        "diameter": 3.1
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          -10.0,
+          48.0
+        ],
+        "diameter": 3.1
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          10.0,
+          -48.0
+        ],
+        "diameter": 3.1
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          -10.0,
+          -48.0
+        ],
+        "diameter": 3.1
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "operation": "cut",
+        "through_all": true,
+        "direction": "positive",
+        "name": "Cut - Cover-screw holes in clamp ears (through)"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Sketch - #4-40 nut hex recesses in wings (4x, back face)",
+        "plane": "XY"
+      }
+    },
+    {
+      "command": "sketch.polygon.circumscribed",
+      "params": {
+        "center": [
+          10.0,
+          48.0
+        ],
+        "radius": 3.325,
+        "sides": 6
+      }
+    },
+    {
+      "command": "sketch.polygon.circumscribed",
+      "params": {
+        "center": [
+          10.0,
+          -48.0
+        ],
+        "radius": 3.325,
+        "sides": 6
+      }
+    },
+    {
+      "command": "sketch.polygon.circumscribed",
+      "params": {
+        "center": [
+          -10.0,
+          48.0
+        ],
+        "radius": 3.325,
+        "sides": 6
+      }
+    },
+    {
+      "command": "sketch.polygon.circumscribed",
+      "params": {
+        "center": [
+          -10.0,
+          -48.0
+        ],
+        "radius": 3.325,
+        "sides": 6
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "operation": "cut",
+        "distance": "nut_recess_depth",
+        "direction": "positive",
+        "name": "Cut - #4-40 nut hex recesses in wings (glue-in nuts, back face)"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Sketch - Capture pocket (dimensioned D84.5 slip fit)",
+        "plane": "XY",
+        "offset": "base_t"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          0,
+          0
+        ],
+        "diameter": 84.5
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "c1"
+        ],
+        "type": "diameter",
+        "value": "rim_id = 84.5"
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "operation": "cut",
+        "distance": "pocket_depth",
+        "direction": "positive",
+        "name": "Cut - Capture pocket for 45307 plate"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Sketch - Nut recess conical roofs (hex, at recess depth)",
+        "plane": "XY",
+        "offset": "nut_recess_depth"
+      }
+    },
+    {
+      "command": "sketch.polygon.circumscribed",
+      "params": {
+        "center": [
+          10.0,
+          48.0
+        ],
+        "radius": 3.325,
+        "sides": 6
+      }
+    },
+    {
+      "command": "sketch.polygon.circumscribed",
+      "params": {
+        "center": [
+          10.0,
+          -48.0
+        ],
+        "radius": 3.325,
+        "sides": 6
+      }
+    },
+    {
+      "command": "sketch.polygon.circumscribed",
+      "params": {
+        "center": [
+          -10.0,
+          48.0
+        ],
+        "radius": 3.325,
+        "sides": 6
+      }
+    },
+    {
+      "command": "sketch.polygon.circumscribed",
+      "params": {
+        "center": [
+          -10.0,
+          -48.0
+        ],
+        "radius": 3.325,
+        "sides": 6
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "operation": "cut",
+        "distance": 3.125,
+        "taper": -29.6,
+        "direction": "positive",
+        "name": "Cut - Conical roofs over nut recesses (support-free, no stringy ceiling)"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Sketch - Oblong casting-mount slots (1/8 in each side of nominal centre)",
+        "plane": "XY"
+      }
+    },
+    {
+      "command": "sketch.slot.center_to_center",
+      "params": {
+        "p0": [
+          19.05,
+          0
+        ],
+        "p1": [
+          25.4,
+          0
+        ],
+        "width": 3.9
+      }
+    },
+    {
+      "command": "sketch.slot.center_to_center",
+      "params": {
+        "p0": [
+          -25.4,
+          0
+        ],
+        "p1": [
+          -19.05,
+          0
+        ],
+        "width": 3.9
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "operation": "cut",
+        "through_all": true,
+        "direction": "positive",
+        "name": "Cut - Oblong mount slots through base (10-32 clearance, slotted)"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Sketch - Oblong counterbore mouth R at pocket floor (#6-40 flat head)",
+        "plane": "XY",
+        "offset": "base_t"
+      }
+    },
+    {
+      "command": "sketch.slot.center_to_center",
+      "params": {
+        "p0": [
+          19.05,
+          0
+        ],
+        "p1": [
+          25.4,
+          0
+        ],
+        "width": 8.8
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "operation": "cut",
+        "distance": "mount_cbore_depth",
+        "direction": "negative",
+        "name": "Cut - Oblong counterbore R for #6-40 flat head, head below pocket floor"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Sketch - Oblong counterbore mouth L at pocket floor (#6-40 flat head)",
+        "plane": "XY",
+        "offset": "base_t"
+      }
+    },
+    {
+      "command": "sketch.slot.center_to_center",
+      "params": {
+        "p0": [
+          -25.4,
+          0
+        ],
+        "p1": [
+          -19.05,
+          0
+        ],
+        "width": 8.8
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "operation": "cut",
+        "distance": "mount_cbore_depth",
+        "direction": "negative",
+        "name": "Cut - Oblong counterbore L for #6-40 flat head, head below pocket floor"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Sketch - Lever slot at base back (squared ends, 2.75 in)",
+        "plane": "XY"
+      }
+    },
+    {
+      "command": "sketch.rectangle.two_point",
+      "params": {
+        "p0": [
+          -4.75,
+          -34.925
+        ],
+        "p1": [
+          4.75,
+          34.925
+        ]
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Sketch - Lever slot at pocket floor (squared, flared toward front)",
+        "plane": "XY",
+        "offset": "base_t"
+      }
+    },
+    {
+      "command": "sketch.rectangle.two_point",
+      "params": {
+        "p0": [
+          -4.75,
+          -36.115624999999994
+        ],
+        "p1": [
+          4.75,
+          36.115624999999994
+        ]
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.loft",
+      "params": {
+        "sections": [
+          {
+            "sketch": "Sketch - Lever slot at base back (squared ends, 2.75 in)"
+          },
+          {
+            "sketch": "Sketch - Lever slot at pocket floor (squared, flared toward front)"
+          }
+        ],
+        "operation": "cut",
+        "name": "Cut - Lever slot through pocket floor (squared ends, front flare)"
+      }
+    },
+    {
+      "command": "solid.fillet",
+      "params": {
+        "edges": [
+          [
+            31.112,
+            31.112,
+            5.925
+          ],
+          [
+            -31.112,
+            31.112,
+            5.925
+          ]
+        ],
+        "radius": "rim_fillet"
+      }
+    },
+    {
+      "command": "timeline.rename",
+      "params": {
+        "feature": "Fillet1",
+        "name": "Fillet - Capture rim top edge break"
+      }
+    },
+    {
+      "command": "solid.chamfer",
+      "params": {
+        "edges": [
+          [
+            31.112,
+            -31.112,
+            0.0
+          ],
+          [
+            -31.112,
+            -31.112,
+            0.0
+          ]
+        ],
+        "distance": "base_chamfer"
+      }
+    },
+    {
+      "command": "timeline.rename",
+      "params": {
+        "feature": "Chamfer1",
+        "name": "Chamfer - Base underside handling break"
+      }
+    },
+    {
+      "command": "timeline.group",
+      "params": {
+        "features": [
+          "Sketch - Base disc outline (dimensioned D88)",
+          "Base disc - main plate blank (extrude)",
+          "Sketch - 4x cover-screw holes in clamp ears",
+          "Cut - Cover-screw holes in clamp ears (through)",
+          "Sketch - #4-40 nut hex recesses in wings (4x, back face)",
+          "Cut - #4-40 nut hex recesses in wings (glue-in nuts, back face)",
+          "Sketch - Capture pocket (dimensioned D84.5 slip fit)",
+          "Cut - Capture pocket for 45307 plate",
+          "Sketch - Nut recess conical roofs (hex, at recess depth)",
+          "Cut - Conical roofs over nut recesses (support-free, no stringy ceiling)",
+          "Sketch - Oblong casting-mount slots (1/8 in each side of nominal centre)",
+          "Cut - Oblong mount slots through base (10-32 clearance, slotted)",
+          "Sketch - Oblong counterbore mouth R at pocket floor (#6-40 flat head)",
+          "Cut - Oblong counterbore R for #6-40 flat head, head below pocket floor",
+          "Sketch - Oblong counterbore mouth L at pocket floor (#6-40 flat head)",
+          "Cut - Oblong counterbore L for #6-40 flat head, head below pocket floor",
+          "Sketch - Lever slot at base back (squared ends, 2.75 in)",
+          "Sketch - Lever slot at pocket floor (squared, flared toward front)",
+          "Cut - Lever slot through pocket floor (squared ends, front flare)",
+          "Fillet - Capture rim top edge break",
+          "Chamfer - Base underside handling break"
+        ],
+        "name": "TuffSew Base - Recess Substitute"
+      }
+    }
+  ]
+}

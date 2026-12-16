@@ -1,0 +1,33 @@
+# Singer 66: v4 of the Singer 66 base (GPT, 2026-12-12). The bed drops inside a continuous rim and
+# rests on four triangular corner braces; the machine lifts straight out (no hinges).
+name = "Singer 66"
+file = "singer_66_base"
+seat = "corner_braces"
+handles = "cast_u_plate"
+hinges = "none"
+
+# #8-32 heat-set insert (5/16 in long) in the top of the handwheel end wall, front right, for a thumbscrew
+# hold-down that keeps the front of the bed down when the machine is lifted or carried. Clear of the sewing.
+[hold_down]
+end = "handwheel"
+wall = "end"
+thread = "#8-32 x 5/16 in"
+offset = [31.75, "1 1/4 in back from the front face: about 5/8 in behind the front edge of the bed"]
+screw_clearance = 4.5
+screw_depth = 12
+
+[params]
+casting_length = [371.475, "Bed length, 14 5/8 in: the opening is 14 11/16 in with the clearance"]
+casting_depth = [177.8, "Bed depth, 7 in: the opening is 7 1/16 in with the clearance"]
+rail_wall = [16, "Long wall thickness, approximately 5/8 in"]
+rim_height = [76.2, "Top of floor to box rim, 3 in"]
+frame_extension = [10, "Frame below the floor top: the 5 mm floor and 5 mm under it"]
+outer_corner_radius = 0
+inside_corner_radius = 0
+end_edge_round = 0
+tenon_thickness = [8, "Tenon width across wall, leaving about 4 mm per cheek"]
+tenon_height = [40, "Tenon height from round bottom to pitched crown"]
+tenon_fit_gap = [0.2, "Total profile clearance to mortise"]
+tenon_z = ["(rim_height-frame_extension)/2+3 mm", "Tenon centre above the floor top"]
+end_groove_depth = [7, "Groove depth into the end walls"]
+handle_downshift = [0, "Handle centred between the floor top and the rim"]

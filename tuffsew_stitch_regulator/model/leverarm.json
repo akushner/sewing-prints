@@ -1,0 +1,203 @@
+{
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rocker_attach_depth",
+        "expression": "38.1",
+        "unit": "mm",
+        "comment": "Rod thread joint depth behind casting face (rocker; est, refine if measured)"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Sketch - Feed rod cross-section (dimensioned, threaded rod major)",
+        "plane": "XY",
+        "offset": -38.1
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          0,
+          0
+        ],
+        "diameter": 5.715
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "c1"
+        ],
+        "type": "diameter",
+        "value": "lever_rod_d = 5.715"
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "operation": "new",
+        "distance": 72.1,
+        "name": "Feed lever rod - threaded rod from rocker through the plate (extrude)"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Sketch - Lever knob neck circle (dimensioned 1/4 in)",
+        "plane": "XY",
+        "offset": 25.5
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          0,
+          0
+        ],
+        "diameter": 6.35
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "c1"
+        ],
+        "type": "diameter",
+        "value": "lever_knob_neck_d = 6.35"
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "operation": "join",
+        "distance": 6.35,
+        "name": "Lever knob neck - threaded section on the real part (extrude, join)"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Sketch - Lever knob taper base circle (1/4 in)",
+        "plane": "XY",
+        "offset": 31.85
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          0,
+          0
+        ],
+        "diameter": 6.35
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "operation": "join",
+        "distance": 1.59,
+        "taper": 63.578,
+        "name": "Lever knob taper - 1/16 in from neck to barrel (tapered extrude, join)"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Sketch - Lever knob barrel circle (dimensioned 1/2 in)",
+        "plane": "XY",
+        "offset": 33.440000000000005
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          0,
+          0
+        ],
+        "diameter": 12.7
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "c1"
+        ],
+        "type": "diameter",
+        "value": "lever_knob_barrel_d = 12.7"
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Sketch - Lever knob barrel circle, fresh at taper top (1/2 in)",
+        "plane": "XY",
+        "offset": 33.440000000000005
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          0,
+          0
+        ],
+        "diameter": 12.7
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "operation": "join",
+        "distance": 17.46,
+        "name": "Lever knob barrel - 1/2 in knurled grip on the real part (loft, join)"
+      }
+    },
+    {
+      "command": "timeline.group",
+      "params": {
+        "features": [
+          "Sketch - Feed rod cross-section (dimensioned, threaded rod major)",
+          "Feed lever rod - threaded rod from rocker through the plate (extrude)",
+          "Sketch - Lever knob neck circle (dimensioned 1/4 in)",
+          "Lever knob neck - threaded section on the real part (extrude, join)",
+          "Sketch - Lever knob taper base circle (1/4 in)",
+          "Sketch - Lever knob barrel circle (dimensioned 1/2 in)",
+          "Lever knob taper - 1/16 in from neck to barrel (tapered extrude, join)",
+          "Sketch - Lever knob barrel circle, fresh at taper top (1/2 in)",
+          "Lever knob barrel - 1/2 in knurled grip on the real part (loft, join)"
+        ],
+        "name": "Feed Lever Arm (show/test - not a printed part)"
+      }
+    }
+  ]
+}

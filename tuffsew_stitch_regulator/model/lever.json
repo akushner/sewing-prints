@@ -1,0 +1,62 @@
+{
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "lever_len",
+        "expression": "20.0",
+        "unit": "mm",
+        "comment": "Test pin length (spans the whole stack)"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Sketch - Feed lever pin circle (dimensioned D6)",
+        "plane": "XY"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          0,
+          0
+        ],
+        "diameter": 6.0
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "c1"
+        ],
+        "type": "diameter",
+        "value": "lever_d = 6.0"
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": "lever_len",
+        "operation": "new",
+        "name": "Feed lever test pin (D6, stands in for machine lever)"
+      }
+    },
+    {
+      "command": "timeline.group",
+      "params": {
+        "features": [
+          "Sketch - Feed lever pin circle (dimensioned D6)",
+          "Feed lever test pin (D6, stands in for machine lever)"
+        ],
+        "name": "Feed Lever (test pin, not a printed part)"
+      }
+    }
+  ]
+}

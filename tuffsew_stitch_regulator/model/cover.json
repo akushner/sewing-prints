@@ -1,0 +1,813 @@
+{
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "cover_t",
+        "expression": "3.0",
+        "unit": "mm",
+        "comment": "45306 cover thickness"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "slot_len",
+        "expression": "69.85",
+        "unit": "mm",
+        "comment": "Lever slot length, MEASURED 2.5 in"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "slot_w",
+        "expression": "9.5",
+        "unit": "mm",
+        "comment": "Lever slot width (photo est. - caliper Wed)"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "arc_slot_w",
+        "expression": "6.0",
+        "unit": "mm",
+        "comment": "Knob arc slot width (knob screw clearance)"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "cover_ear_hole",
+        "expression": "3.1",
+        "unit": "mm",
+        "comment": "Cover ear screw clearance hole (M3)"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rim_fillet",
+        "expression": "1.0",
+        "unit": "mm",
+        "comment": "45306 rim top edge-break radius"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "cover_chamfer",
+        "expression": "0.6",
+        "unit": "mm",
+        "comment": "45306 underside edge chamfer distance"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Sketch - 45306 cover disc outline (dimensioned D88)",
+        "plane": "XY"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          0,
+          0
+        ],
+        "diameter": 88.0
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "c1"
+        ],
+        "type": "diameter",
+        "value": "cover_d = 88.0"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -12.0,
+            55.0
+          ],
+          [
+            12.0,
+            55.0
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": "l1.end",
+        "end": [
+          17.0,
+          50.0
+        ],
+        "through": [
+          15.536,
+          53.536
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          "a1.end",
+          [
+            17.0,
+            45.596
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.arc.center_point",
+      "params": {
+        "center": [
+          25.0,
+          45.596
+        ],
+        "start": "l2.end",
+        "end": [
+          21.154,
+          38.581
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          "a2.end",
+          [
+            -21.154,
+            38.581
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.arc.center_point",
+      "params": {
+        "center": [
+          -25.0,
+          45.596
+        ],
+        "start": "l3.end",
+        "end": [
+          -17.0,
+          45.596
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          "a3.end",
+          [
+            -17.0,
+            50.0
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": "l4.end",
+        "end": "l1.start",
+        "through": [
+          -15.536,
+          53.536
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            -12.0,
+            -55.0
+          ],
+          [
+            12.0,
+            -55.0
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": "l5.end",
+        "end": [
+          17.0,
+          -50.0
+        ],
+        "through": [
+          15.536,
+          -53.536
+        ]
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          "a5.end",
+          [
+            17.0,
+            -45.596
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.arc.center_point",
+      "params": {
+        "center": [
+          25.0,
+          -45.596
+        ],
+        "start": [
+          21.154,
+          -38.581
+        ],
+        "end": "l6.end"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          "a6.start",
+          [
+            -21.154,
+            -38.581
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.arc.center_point",
+      "params": {
+        "center": [
+          -25.0,
+          -45.596
+        ],
+        "start": [
+          -17.0,
+          -45.596
+        ],
+        "end": "l7.end"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          "a7.start",
+          [
+            -17.0,
+            -50.0
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.arc.three_point",
+      "params": {
+        "start": "l8.end",
+        "end": "l5.start",
+        "through": [
+          -15.536,
+          -53.536
+        ]
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "operation": "new",
+        "distance": "cover_t",
+        "name": "45306 cover disc blank (extrude)"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Sketch - Lever slot + knob arc slot + 4x ear holes",
+        "plane": "XY"
+      }
+    },
+    {
+      "command": "sketch.slot.arc_center",
+      "params": {
+        "center": [
+          0,
+          0
+        ],
+        "start": [
+          21.213,
+          -21.213
+        ],
+        "sweep": 80.0,
+        "width": 6.0
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          10.0,
+          48.0
+        ],
+        "diameter": 3.1
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          -10.0,
+          48.0
+        ],
+        "diameter": 3.1
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          10.0,
+          -48.0
+        ],
+        "diameter": 3.1
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          -10.0,
+          -48.0
+        ],
+        "diameter": 3.1
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "operation": "cut",
+        "through_all": true,
+        "direction": "positive",
+        "name": "Cut - Lever slot, arc slot and ear holes (through)"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Sketch - 45306 lever slot at cover back (squared ends)",
+        "plane": "XY"
+      }
+    },
+    {
+      "command": "sketch.rectangle.two_point",
+      "params": {
+        "p0": [
+          -4.75,
+          -37.146874999999994
+        ],
+        "p1": [
+          4.75,
+          37.146874999999994
+        ]
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Sketch - 45306 lever slot at cover front (squared, flared)",
+        "plane": "XY",
+        "offset": "cover_t"
+      }
+    },
+    {
+      "command": "sketch.rectangle.two_point",
+      "params": {
+        "p0": [
+          -4.75,
+          -38.271874999999994
+        ],
+        "p1": [
+          4.75,
+          38.271874999999994
+        ]
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.loft",
+      "params": {
+        "sections": [
+          {
+            "sketch": "Sketch - 45306 lever slot at cover back (squared ends)"
+          },
+          {
+            "sketch": "Sketch - 45306 lever slot at cover front (squared, flared)"
+          }
+        ],
+        "operation": "cut",
+        "name": "Cut - 45306 lever slot (squared ends, front flare, loft)"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Sketch - Stitch scale tick marks (13x, on knob arc)",
+        "plane": "XY"
+      }
+    },
+    {
+      "command": "sketch.slot.center_to_center",
+      "params": {
+        "p0": [
+          14.849,
+          -14.849
+        ],
+        "p1": [
+          17.678,
+          -17.678
+        ],
+        "width": 1.5
+      }
+    },
+    {
+      "command": "sketch.slot.center_to_center",
+      "params": {
+        "p0": [
+          17.873,
+          -11.025
+        ],
+        "p1": [
+          21.278,
+          -13.124
+        ],
+        "width": 1.5
+      }
+    },
+    {
+      "command": "sketch.slot.center_to_center",
+      "params": {
+        "p0": [
+          19.934,
+          -6.605
+        ],
+        "p1": [
+          23.731,
+          -7.864
+        ],
+        "width": 1.5
+      }
+    },
+    {
+      "command": "sketch.slot.center_to_center",
+      "params": {
+        "p0": [
+          20.92,
+          -1.83
+        ],
+        "p1": [
+          24.905,
+          -2.179
+        ],
+        "width": 1.5
+      }
+    },
+    {
+      "command": "sketch.slot.center_to_center",
+      "params": {
+        "p0": [
+          20.778,
+          3.044
+        ],
+        "p1": [
+          24.736,
+          3.623
+        ],
+        "width": 1.5
+      }
+    },
+    {
+      "command": "sketch.slot.center_to_center",
+      "params": {
+        "p0": [
+          19.516,
+          7.753
+        ],
+        "p1": [
+          23.234,
+          9.23
+        ],
+        "width": 1.5
+      }
+    },
+    {
+      "command": "sketch.slot.center_to_center",
+      "params": {
+        "p0": [
+          17.202,
+          12.045
+        ],
+        "p1": [
+          20.479,
+          14.339
+        ],
+        "width": 1.5
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "operation": "cut",
+        "through_all": true,
+        "direction": "positive",
+        "name": "Cut - Scale tick marks (through)"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Sketch - Scale numerals 6..0..6 + F/R labels (text)",
+        "plane": "XY",
+        "offset": "cover_t"
+      }
+    },
+    {
+      "command": "sketch.text",
+      "params": {
+        "text": "0",
+        "at": [
+          11.604,
+          -8.888
+        ],
+        "height": 5.0,
+        "font": "Arial",
+        "bold": true,
+        "angle": -135.0
+      }
+    },
+    {
+      "command": "sketch.text",
+      "params": {
+        "text": "1",
+        "at": [
+          13.199,
+          -6.203
+        ],
+        "height": 5.0,
+        "font": "Arial",
+        "bold": true,
+        "angle": -121.667
+      }
+    },
+    {
+      "command": "sketch.text",
+      "params": {
+        "text": "2",
+        "at": [
+          14.336,
+          -2.802
+        ],
+        "height": 5.0,
+        "font": "Arial",
+        "bold": true,
+        "angle": -108.333
+      }
+    },
+    {
+      "command": "sketch.text",
+      "params": {
+        "text": "3",
+        "at": [
+          14.602,
+          0.65
+        ],
+        "height": 5.0,
+        "font": "Arial",
+        "bold": true,
+        "angle": -95.0
+      }
+    },
+    {
+      "command": "sketch.text",
+      "params": {
+        "text": "4",
+        "at": [
+          14.057,
+          4.01
+        ],
+        "height": 5.0,
+        "font": "Arial",
+        "bold": true,
+        "angle": -81.667
+      }
+    },
+    {
+      "command": "sketch.text",
+      "params": {
+        "text": "5",
+        "at": [
+          12.732,
+          7.199
+        ],
+        "height": 5.0,
+        "font": "Arial",
+        "bold": true,
+        "angle": -68.333
+      }
+    },
+    {
+      "command": "sketch.text",
+      "params": {
+        "text": "6",
+        "at": [
+          10.74,
+          9.925
+        ],
+        "height": 5.0,
+        "font": "Arial",
+        "bold": true,
+        "angle": -55.0
+      }
+    },
+    {
+      "command": "sketch.text",
+      "params": {
+        "text": "F",
+        "at": [
+          -11.44,
+          35.7
+        ],
+        "height": 5.0,
+        "font": "Arial",
+        "bold": true,
+        "angle": 0.0
+      }
+    },
+    {
+      "command": "sketch.text",
+      "params": {
+        "text": "R",
+        "at": [
+          -11.96,
+          -40.7
+        ],
+        "height": 5.0,
+        "font": "Arial",
+        "bold": true,
+        "angle": 0.0
+      }
+    },
+    {
+      "command": "sketch.rectangle.two_point",
+      "params": {
+        "p0": [
+          -32.0,
+          -0.6
+        ],
+        "p1": [
+          -7.0,
+          0.6
+        ]
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.emboss",
+      "params": {
+        "sketch": "Sketch - Scale numerals 6..0..6 + F/R labels (text)",
+        "depth": 0.6,
+        "mode": "deboss",
+        "face": [
+          -38,
+          0,
+          3.0
+        ]
+      }
+    },
+    {
+      "command": "timeline.rename",
+      "params": {
+        "feature": "Emboss1",
+        "name": "Deboss - Scale numerals and F/R labels"
+      }
+    },
+    {
+      "command": "solid.fillet",
+      "params": {
+        "edges": [
+          [
+            31.112,
+            31.112,
+            3.0
+          ],
+          [
+            -31.112,
+            31.112,
+            3.0
+          ]
+        ],
+        "radius": "rim_fillet"
+      }
+    },
+    {
+      "command": "timeline.rename",
+      "params": {
+        "feature": "Fillet1",
+        "name": "Fillet - 45306 rim top edge break"
+      }
+    },
+    {
+      "command": "solid.chamfer",
+      "params": {
+        "edges": [
+          [
+            31.112,
+            -31.112,
+            0.0
+          ],
+          [
+            -31.112,
+            -31.112,
+            0.0
+          ]
+        ],
+        "distance": "cover_chamfer"
+      }
+    },
+    {
+      "command": "timeline.rename",
+      "params": {
+        "feature": "Chamfer1",
+        "name": "Chamfer - 45306 underside handling break"
+      }
+    },
+    {
+      "command": "timeline.group",
+      "params": {
+        "features": [
+          "Sketch - 45306 cover disc outline (dimensioned D88)",
+          "45306 cover disc blank (extrude)",
+          "Sketch - Lever slot + knob arc slot + 4x ear holes",
+          "Cut - Lever slot, arc slot and ear holes (through)",
+          "Sketch - 45306 lever slot at cover back (squared ends)",
+          "Sketch - 45306 lever slot at cover front (squared, flared)",
+          "Cut - 45306 lever slot (squared ends, front flare, loft)",
+          "Sketch - Stitch scale tick marks (13x, on knob arc)",
+          "Cut - Scale tick marks (through)",
+          "Sketch - Scale numerals 6..0..6 + F/R labels (text)",
+          "Deboss - Scale numerals and F/R labels",
+          "Fillet - 45306 rim top edge break",
+          "Chamfer - 45306 underside handling break"
+        ],
+        "name": "45306 Fixed Indicator Cover"
+      }
+    }
+  ]
+}

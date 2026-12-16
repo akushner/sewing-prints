@@ -1,0 +1,173 @@
+{
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "screw_head_h",
+        "expression": "2.31",
+        "unit": "mm",
+        "comment": "Flat head height (0.091 in)"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "screw_len",
+        "expression": "9.5",
+        "unit": "mm",
+        "comment": "Screw length under the head face (3/8 in)"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "screw_tip_chamfer",
+        "expression": "0.5",
+        "unit": "mm",
+        "comment": "Screw tip chamfer distance"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Sketch - Screw head face circle (dimensioned D7.92)",
+        "plane": "XY"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          0,
+          0
+        ],
+        "diameter": 7.92
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "c1"
+        ],
+        "type": "diameter",
+        "value": "screw_head_d = 7.92"
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Sketch - Screw head cone top / shank circle (dimensioned D4.17)",
+        "plane": "XY",
+        "offset": "screw_head_h"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          0,
+          0
+        ],
+        "diameter": 4.17
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "c1"
+        ],
+        "type": "diameter",
+        "value": "screw_major_d = 4.17"
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.loft",
+      "params": {
+        "sections": [
+          {
+            "sketch": "Sketch - Screw head face circle (dimensioned D7.92)"
+          },
+          {
+            "sketch": "Sketch - Screw head cone top / shank circle (dimensioned D4.17)"
+          }
+        ],
+        "operation": "new",
+        "name": "Screw flat head - 82 deg cone loft (hardware)"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Sketch - Screw shank circle (dimensioned D4.17)",
+        "plane": "XY",
+        "offset": "screw_head_h"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          0,
+          0
+        ],
+        "diameter": 4.17
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "operation": "join",
+        "distance": "screw_len - screw_head_h",
+        "name": "Screw shank - #8-32 x 3/8 (extrude, threads not modelled)"
+      }
+    },
+    {
+      "command": "solid.chamfer",
+      "params": {
+        "edges": [
+          [
+            2.085,
+            0,
+            9.5
+          ]
+        ],
+        "distance": "screw_tip_chamfer"
+      }
+    },
+    {
+      "command": "timeline.rename",
+      "params": {
+        "feature": "Chamfer1",
+        "name": "Chamfer - Screw tip lead-in"
+      }
+    },
+    {
+      "command": "timeline.group",
+      "params": {
+        "features": [
+          "Sketch - Screw head face circle (dimensioned D7.92)",
+          "Sketch - Screw head cone top / shank circle (dimensioned D4.17)",
+          "Screw flat head - 82 deg cone loft (hardware)",
+          "Sketch - Screw shank circle (dimensioned D4.17)",
+          "Screw shank - #8-32 x 3/8 (extrude, threads not modelled)",
+          "Chamfer - Screw tip lead-in"
+        ],
+        "name": "Screw - #8-32 x 3/8 flat head (hardware - not printed)"
+      }
+    }
+  ]
+}

@@ -1,0 +1,832 @@
+{
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rotor_t",
+        "expression": "2.25",
+        "unit": "mm",
+        "comment": "45307 plate thickness"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "screw_tap_drill",
+        "expression": "3.45",
+        "unit": "mm",
+        "comment": "#8-32 tap drill (#29, 0.136 in) - tap after printing"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "csink_d",
+        "expression": "8.2",
+        "unit": "mm",
+        "comment": "Countersink mouth diameter on back face"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "csink_depth",
+        "expression": "2.25",
+        "unit": "mm",
+        "comment": "Countersink depth (head 2.31 + 0.25 no-rub recess)"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rotor_fillet",
+        "expression": "0.5",
+        "unit": "mm",
+        "comment": "45307 rim edge-break radius"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rotor_chamfer",
+        "expression": "0.4",
+        "unit": "mm",
+        "comment": "45307 underside edge chamfer distance"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Sketch - 45307 plate disc outline (dimensioned D84)",
+        "plane": "XY"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          0,
+          0
+        ],
+        "diameter": 84.0
+      }
+    },
+    {
+      "command": "sketch.dimension",
+      "params": {
+        "entities": [
+          "c1"
+        ],
+        "type": "diameter",
+        "value": "rotor_d = 84.0"
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "operation": "new",
+        "distance": "rotor_t",
+        "name": "45307 plate disc blank (extrude)"
+      }
+    },
+    {
+      "command": "solid.fillet",
+      "params": {
+        "edges": [
+          [
+            29.698,
+            29.698,
+            2.25
+          ]
+        ],
+        "radius": "rotor_fillet"
+      }
+    },
+    {
+      "command": "timeline.rename",
+      "params": {
+        "feature": "Fillet1",
+        "name": "Fillet - 45307 rim edge break (before aperture cut)"
+      }
+    },
+    {
+      "command": "solid.chamfer",
+      "params": {
+        "edges": [
+          [
+            29.698,
+            -29.698,
+            0.0
+          ]
+        ],
+        "distance": "rotor_chamfer"
+      }
+    },
+    {
+      "command": "timeline.rename",
+      "params": {
+        "feature": "Chamfer1",
+        "name": "Chamfer - 45307 underside handling break"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Sketch - Cam aperture envelope (fan-swept by the feed bar)",
+        "plane": "XY"
+      }
+    },
+    {
+      "command": "sketch.spline.fit_point",
+      "params": {
+        "points": [
+          [
+            -4.844,
+            -0.008
+          ],
+          [
+            -5.169,
+            -0.28
+          ],
+          [
+            -5.542,
+            -0.594
+          ],
+          [
+            -5.98,
+            -0.961
+          ],
+          [
+            -6.503,
+            -1.4
+          ],
+          [
+            -7.142,
+            -1.936
+          ],
+          [
+            -7.948,
+            -2.613
+          ],
+          [
+            -9.003,
+            -3.498
+          ],
+          [
+            -10.454,
+            -4.716
+          ],
+          [
+            -12.603,
+            -6.519
+          ],
+          [
+            -16.172,
+            -9.514
+          ],
+          [
+            -21.282,
+            -14.059
+          ],
+          [
+            -25.464,
+            -18.645
+          ],
+          [
+            -26.443,
+            -21.43
+          ],
+          [
+            -25.252,
+            -22.715
+          ],
+          [
+            -23.43,
+            -23.391
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.spline.fit_point",
+      "params": {
+        "points": [
+          [
+            -23.43,
+            -23.391
+          ],
+          [
+            -21.447,
+            -23.776
+          ],
+          [
+            -19.506,
+            -24.046
+          ],
+          [
+            -17.651,
+            -24.254
+          ],
+          [
+            -15.85,
+            -24.361
+          ],
+          [
+            -14.067,
+            -24.313
+          ],
+          [
+            -12.315,
+            -24.11
+          ],
+          [
+            -10.61,
+            -23.762
+          ],
+          [
+            -8.985,
+            -23.334
+          ],
+          [
+            -7.461,
+            -22.886
+          ],
+          [
+            -6.016,
+            -22.356
+          ],
+          [
+            -4.638,
+            -21.694
+          ],
+          [
+            -3.34,
+            -20.923
+          ],
+          [
+            -2.139,
+            -20.119
+          ],
+          [
+            -1.035,
+            -19.315
+          ],
+          [
+            -0.024,
+            -18.442
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.spline.fit_point",
+      "params": {
+        "points": [
+          [
+            -0.024,
+            -18.442
+          ],
+          [
+            0.892,
+            -17.489
+          ],
+          [
+            1.716,
+            -16.537
+          ],
+          [
+            2.448,
+            -15.594
+          ],
+          [
+            3.081,
+            -14.607
+          ],
+          [
+            3.628,
+            -13.619
+          ],
+          [
+            4.095,
+            -12.668
+          ],
+          [
+            4.477,
+            -11.719
+          ],
+          [
+            4.786,
+            -10.794
+          ],
+          [
+            5.022,
+            -9.898
+          ],
+          [
+            5.194,
+            -9.03
+          ],
+          [
+            5.312,
+            -8.21
+          ],
+          [
+            5.38,
+            -7.431
+          ],
+          [
+            5.41,
+            -6.703
+          ],
+          [
+            5.401,
+            -6.019
+          ],
+          [
+            5.363,
+            -5.38
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.spline.fit_point",
+      "params": {
+        "points": [
+          [
+            5.363,
+            -5.38
+          ],
+          [
+            5.298,
+            -4.786
+          ],
+          [
+            5.204,
+            -4.228
+          ],
+          [
+            5.12,
+            -3.731
+          ],
+          [
+            5.025,
+            -3.274
+          ],
+          [
+            4.895,
+            -2.836
+          ],
+          [
+            4.777,
+            -2.441
+          ],
+          [
+            4.677,
+            -2.089
+          ],
+          [
+            4.56,
+            -1.757
+          ],
+          [
+            4.415,
+            -1.441
+          ],
+          [
+            4.281,
+            -1.152
+          ],
+          [
+            4.181,
+            -0.892
+          ],
+          [
+            4.166,
+            -0.659
+          ],
+          [
+            4.309,
+            -0.447
+          ],
+          [
+            4.558,
+            -0.232
+          ],
+          [
+            4.844,
+            0.008
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.spline.fit_point",
+      "params": {
+        "points": [
+          [
+            4.844,
+            0.008
+          ],
+          [
+            5.169,
+            0.28
+          ],
+          [
+            5.542,
+            0.594
+          ],
+          [
+            5.98,
+            0.961
+          ],
+          [
+            6.503,
+            1.4
+          ],
+          [
+            7.142,
+            1.936
+          ],
+          [
+            7.948,
+            2.613
+          ],
+          [
+            9.003,
+            3.498
+          ],
+          [
+            10.454,
+            4.716
+          ],
+          [
+            12.603,
+            6.519
+          ],
+          [
+            16.172,
+            9.514
+          ],
+          [
+            21.31,
+            14.08
+          ],
+          [
+            25.563,
+            18.721
+          ],
+          [
+            26.597,
+            21.556
+          ],
+          [
+            25.408,
+            22.854
+          ],
+          [
+            23.569,
+            23.529
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.spline.fit_point",
+      "params": {
+        "points": [
+          [
+            23.569,
+            23.529
+          ],
+          [
+            21.57,
+            23.912
+          ],
+          [
+            19.607,
+            24.169
+          ],
+          [
+            17.728,
+            24.359
+          ],
+          [
+            15.913,
+            24.458
+          ],
+          [
+            14.123,
+            24.41
+          ],
+          [
+            12.363,
+            24.204
+          ],
+          [
+            10.65,
+            23.85
+          ],
+          [
+            9.014,
+            23.411
+          ],
+          [
+            7.481,
+            22.947
+          ],
+          [
+            6.03,
+            22.41
+          ],
+          [
+            4.649,
+            21.744
+          ],
+          [
+            3.347,
+            20.965
+          ],
+          [
+            2.142,
+            20.15
+          ],
+          [
+            1.036,
+            19.34
+          ],
+          [
+            0.024,
+            18.465
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.spline.fit_point",
+      "params": {
+        "points": [
+          [
+            0.024,
+            18.465
+          ],
+          [
+            -0.893,
+            17.508
+          ],
+          [
+            -1.717,
+            16.549
+          ],
+          [
+            -2.449,
+            15.603
+          ],
+          [
+            -3.083,
+            14.614
+          ],
+          [
+            -3.629,
+            13.623
+          ],
+          [
+            -4.096,
+            12.67
+          ],
+          [
+            -4.477,
+            11.72
+          ],
+          [
+            -4.785,
+            10.794
+          ],
+          [
+            -5.022,
+            9.897
+          ],
+          [
+            -5.193,
+            9.029
+          ],
+          [
+            -5.312,
+            8.209
+          ],
+          [
+            -5.379,
+            7.429
+          ],
+          [
+            -5.409,
+            6.702
+          ],
+          [
+            -5.4,
+            6.018
+          ],
+          [
+            -5.361,
+            5.378
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.spline.fit_point",
+      "params": {
+        "points": [
+          [
+            -5.361,
+            5.378
+          ],
+          [
+            -5.297,
+            4.785
+          ],
+          [
+            -5.203,
+            4.228
+          ],
+          [
+            -5.119,
+            3.73
+          ],
+          [
+            -5.024,
+            3.273
+          ],
+          [
+            -4.895,
+            2.836
+          ],
+          [
+            -4.775,
+            2.441
+          ],
+          [
+            -4.676,
+            2.088
+          ],
+          [
+            -4.559,
+            1.757
+          ],
+          [
+            -4.415,
+            1.441
+          ],
+          [
+            -4.28,
+            1.152
+          ],
+          [
+            -4.18,
+            0.892
+          ],
+          [
+            -4.166,
+            0.659
+          ],
+          [
+            -4.308,
+            0.447
+          ],
+          [
+            -4.558,
+            0.232
+          ],
+          [
+            -4.844,
+            -0.008
+          ]
+        ]
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "operation": "cut",
+        "through_all": true,
+        "direction": "positive",
+        "name": "Cut - Cam aperture (through)"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Sketch - Countersink mouth on back face (D8.2, #8 flat head)",
+        "plane": "XY"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          29.886,
+          -2.615
+        ],
+        "diameter": 8.2
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Sketch - Countersink cone top (cone at seat depth)",
+        "plane": "XY",
+        "offset": 2.25
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          29.886,
+          -2.615
+        ],
+        "diameter": 4.288209679826979
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.loft",
+      "params": {
+        "sections": [
+          {
+            "sketch": "Sketch - Countersink mouth on back face (D8.2, #8 flat head)"
+          },
+          {
+            "sketch": "Sketch - Countersink cone top (cone at seat depth)"
+          }
+        ],
+        "operation": "cut",
+        "name": "Cut - Countersink for #8-32 flat head, back face, head recessed (loft)"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Sketch - #8-32 tap-drill hole (tap after printing)",
+        "plane": "XY"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          29.886,
+          -2.615
+        ],
+        "diameter": 3.45
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "operation": "cut",
+        "through_all": true,
+        "direction": "positive",
+        "name": "Cut - #8-32 tap-drill hole D3.45 (through)"
+      }
+    },
+    {
+      "command": "timeline.group",
+      "params": {
+        "features": [
+          "Sketch - 45307 plate disc outline (dimensioned D84)",
+          "45307 plate disc blank (extrude)",
+          "Fillet - 45307 rim edge break (before aperture cut)",
+          "Chamfer - 45307 underside handling break",
+          "Sketch - Cam aperture envelope (fan-swept by the feed bar)",
+          "Cut - Cam aperture (through)",
+          "Sketch - Countersink mouth on back face (D8.2, #8 flat head)",
+          "Sketch - Countersink cone top (cone at seat depth)",
+          "Cut - Countersink for #8-32 flat head, back face, head recessed (loft)",
+          "Sketch - #8-32 tap-drill hole (tap after printing)",
+          "Cut - #8-32 tap-drill hole D3.45 (through)"
+        ],
+        "name": "45307 Shaped Regulating Plate"
+      }
+    }
+  ]
+}

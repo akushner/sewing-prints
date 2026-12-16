@@ -1,0 +1,12 @@
+# generated: remade by bases/build.py and bases/print_project.py
+bases/out/
+bases/build/
+
+# editor and tool leftovers
+*.bak
+__pycache__/
+.DS_Store
+
+
+# reference photos: not kept in the repo
+tuffsew_stitch_regulator/photos/

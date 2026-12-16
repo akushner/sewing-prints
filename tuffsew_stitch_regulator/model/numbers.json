@@ -1,0 +1,261 @@
+{
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "letter_depth",
+        "expression": "0.6",
+        "unit": "mm",
+        "comment": "Glyph seat depth in the 45306 cover (3 layers at 0.2)"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "letter_proud",
+        "expression": "0.4",
+        "unit": "mm",
+        "comment": "Glyph height proud of the cover face (2 layers at 0.2)"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "name": "Sketch - Scale numerals + F/R glyphs (shared with 45306 deboss)",
+        "plane": "XY",
+        "offset": 2.4
+      }
+    },
+    {
+      "command": "sketch.text",
+      "params": {
+        "text": "0",
+        "at": [
+          11.604,
+          -8.888
+        ],
+        "height": 5.0,
+        "font": "Arial",
+        "bold": true,
+        "angle": -135.0
+      }
+    },
+    {
+      "command": "sketch.text",
+      "params": {
+        "text": "1",
+        "at": [
+          13.199,
+          -6.203
+        ],
+        "height": 5.0,
+        "font": "Arial",
+        "bold": true,
+        "angle": -121.667
+      }
+    },
+    {
+      "command": "sketch.text",
+      "params": {
+        "text": "2",
+        "at": [
+          14.336,
+          -2.802
+        ],
+        "height": 5.0,
+        "font": "Arial",
+        "bold": true,
+        "angle": -108.333
+      }
+    },
+    {
+      "command": "sketch.text",
+      "params": {
+        "text": "3",
+        "at": [
+          14.602,
+          0.65
+        ],
+        "height": 5.0,
+        "font": "Arial",
+        "bold": true,
+        "angle": -95.0
+      }
+    },
+    {
+      "command": "sketch.text",
+      "params": {
+        "text": "4",
+        "at": [
+          14.057,
+          4.01
+        ],
+        "height": 5.0,
+        "font": "Arial",
+        "bold": true,
+        "angle": -81.667
+      }
+    },
+    {
+      "command": "sketch.text",
+      "params": {
+        "text": "5",
+        "at": [
+          12.732,
+          7.199
+        ],
+        "height": 5.0,
+        "font": "Arial",
+        "bold": true,
+        "angle": -68.333
+      }
+    },
+    {
+      "command": "sketch.text",
+      "params": {
+        "text": "6",
+        "at": [
+          10.74,
+          9.925
+        ],
+        "height": 5.0,
+        "font": "Arial",
+        "bold": true,
+        "angle": -55.0
+      }
+    },
+    {
+      "command": "sketch.text",
+      "params": {
+        "text": "F",
+        "at": [
+          -11.44,
+          35.7
+        ],
+        "height": 5.0,
+        "font": "Arial",
+        "bold": true,
+        "angle": 0.0
+      }
+    },
+    {
+      "command": "sketch.text",
+      "params": {
+        "text": "R",
+        "at": [
+          -11.96,
+          -40.7
+        ],
+        "height": 5.0,
+        "font": "Arial",
+        "bold": true,
+        "angle": 0.0
+      }
+    },
+    {
+      "command": "sketch.rectangle.two_point",
+      "params": {
+        "p0": [
+          -32.0,
+          -0.6
+        ],
+        "p1": [
+          -7.0,
+          0.6
+        ]
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "operation": "new",
+        "distance": "letter_depth + letter_proud",
+        "name": "Cover numerals inlay - glyphs flush in the deboss (print filament 2)"
+      }
+    },
+    {
+      "command": "body.rename",
+      "params": {
+        "body": "Body1",
+        "name": "Stitch length 0"
+      }
+    },
+    {
+      "command": "body.rename",
+      "params": {
+        "body": "Body2",
+        "name": "Stitch length 1"
+      }
+    },
+    {
+      "command": "body.rename",
+      "params": {
+        "body": "Body3",
+        "name": "Stitch length 2"
+      }
+    },
+    {
+      "command": "body.rename",
+      "params": {
+        "body": "Body4",
+        "name": "Stitch length 3"
+      }
+    },
+    {
+      "command": "body.rename",
+      "params": {
+        "body": "Body5",
+        "name": "Stitch length 4"
+      }
+    },
+    {
+      "command": "body.rename",
+      "params": {
+        "body": "Body6",
+        "name": "Stitch length 5"
+      }
+    },
+    {
+      "command": "body.rename",
+      "params": {
+        "body": "Body7",
+        "name": "Stitch length 6"
+      }
+    },
+    {
+      "command": "body.rename",
+      "params": {
+        "body": "Body8",
+        "name": "F - forward"
+      }
+    },
+    {
+      "command": "body.rename",
+      "params": {
+        "body": "Body9",
+        "name": "R - reverse"
+      }
+    },
+    {
+      "command": "body.rename",
+      "params": {
+        "body": "Body10",
+        "name": "F/R divider line (zero)"
+      }
+    },
+    {
+      "command": "timeline.group",
+      "params": {
+        "features": [
+          "Sketch - Scale numerals + F/R glyphs (shared with 45306 deboss)",
+          "Cover numerals inlay - glyphs flush in the deboss (print filament 2)"
+        ],
+        "name": "Cover Numerals - two-colour inlay (45306 companion)"
+      }
+    }
+  ]
+}

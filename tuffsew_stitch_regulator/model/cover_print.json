@@ -1,0 +1,72 @@
+{
+ "commands": [
+  {
+   "command": "component.create",
+   "params": {
+    "name": "Comp - 45306 Fixed Indicator Cover",
+    "grounded": true,
+    "activate": true
+   }
+  },
+  {
+   "command": "component.insert_design",
+   "params": {
+    "path": "cover.solidcraft",
+    "name": "45306 Fixed Indicator Cover",
+    "parent": "Comp - 45306 Fixed Indicator Cover"
+   }
+  },
+  {
+   "command": "component.create",
+   "params": {
+    "name": "Comp - Cover numerals (filament 2)",
+    "grounded": false,
+    "activate": true
+   }
+  },
+  {
+   "command": "component.insert_design",
+   "params": {
+    "path": "numbers.solidcraft",
+    "name": "Cover Numerals - two-colour inlay",
+    "parent": "Comp - Cover numerals (filament 2)"
+   }
+  },
+  {
+   "command": "joint.as_built",
+   "params": {
+    "type": "rigid",
+    "a": "45306 Fixed Indicator Cover",
+    "b": "Cover Numerals - two-colour inlay",
+    "name": "Joint - Numerals inlaid in 45306 cover (rigid)"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "cover"
+    ],
+    "appearance": "Brass - Polished"
+   }
+  },
+  {
+   "command": "appearance.assign",
+   "params": {
+    "bodies": [
+     "Stitch length 0",
+     "Stitch length 1",
+     "Stitch length 2",
+     "Stitch length 3",
+     "Stitch length 4",
+     "Stitch length 5",
+     "Stitch length 6",
+     "F - forward",
+     "R - reverse",
+     "F/R divider line (zero)"
+    ],
+    "appearance": "ABS - Red"
+   }
+  }
+ ]
+}

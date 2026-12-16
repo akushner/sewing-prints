@@ -1,0 +1,11 @@
+[
+  {
+    "command": "joint.drive",
+    "params": {
+      "joint": "Joint - 45307 plate rotation in base pocket (magnitude 0-6)",
+      "values": [
+        40.0
+      ]
+    }
+  }
+]
